@@ -30,7 +30,7 @@ th,td{text-align:left;padding:11px;border-bottom:1px solid #edf0f4}th{background
 <main id="app" hidden>
 <header style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
 <div><h1>Аналитика вторичного рынка жилья</h1><div class="muted">Ульяновск · сегментные фильтры</div></div><button class="secondary" id="logout">Выйти</button></header>
-<section class="grid">
+<section class="panel" id="yvPanel"><h2>Yavanna — цены договоров по Ульяновской области</h2><p class="note">Кварталы доступны по области, годы и пул — по кадастровым районам. Кадастровые районы не равны административным. Первичный и вторичный рынок не разделены. С III квартала 2026 изменён алгоритм Росреестра; прямое сравнение с прежними кварталами некорректно.</p><div class="filters"><div class="field"><label>Район / территория (кадастровый)</label><select id="yvArea"><option>Загрузка районов…</option></select></div><div class="field"><label>Период</label><select id="yvPeriod"></select></div></div><div class="actions"><button id="yvCsv" class="secondary">Скачать CSV Yavanna</button></div><div id="yvStatus" class="status"></div><div class="tablewrap"><table><thead><tr><th>Территория</th><th>Период</th><th>Медиана ₽/м²</th><th>Q1</th><th>Q3</th><th>Медиана цены ₽</th><th>Медиана площади м²</th><th>Выборка</th><th>Алгоритм</th></tr></thead><tbody id="yvBody"></tbody></table></div><p class="note">Yavanna, DigitalPM; источник сведений — Росреестр. Версия v20261101.m11. <a href="https://doi.org/10.5281/zenodo.24043728" target="_blank" rel="noopener">Источник и методология</a>.</p></section><section class="grid">
 <div class="panel"><div class="muted">Последняя доступная медиана</div><div class="metric" id="lastMedian">—</div><div class="muted" id="lastPeriod"></div></div>
 <div class="panel"><div class="muted">Наблюдения в последнем квартале</div><div class="metric" id="lastCount">—</div><div class="muted">Агрегированный показатель источника</div></div>
 <div class="panel"><div class="muted">Записей в таблице</div><div class="metric" id="rowCount">—</div><div class="muted">С учётом текущего набора данных</div></div>
@@ -40,7 +40,7 @@ th,td{text-align:left;padding:11px;border-bottom:1px solid #edf0f4}th{background
 <div class="filters">
 <div class="field"><label>Период с</label><select id="from"></select></div>
 <div class="field"><label>Период по</label><select id="to"></select></div>
-<div class="field"><label>Район</label><select id="district"><option value="">Все районы</option></select></div>
+<div class="field"><label>Административный район (нет данных)</label><select id="district"><option value="">Все районы</option></select></div>
 <div class="field"><label>Количество комнат</label><select id="rooms"><option value="">Все варианты</option></select></div>
 <div class="field"><label>Тип квартиры</label><select id="apartment"><option value="">Все типы</option></select></div>
 <div class="field"><label>Тип дома</label><select id="house"><option value="">Все типы</option></select></div>
@@ -60,7 +60,7 @@ th,td{text-align:left;padding:11px;border-bottom:1px solid #edf0f4}th{background
 <th>Период</th><th>Район</th><th>Тип дома</th><th>Материал стен</th><th>Площадь, м²</th><th>Этаж</th><th>Этажность</th><th>Комнат</th><th>Тип квартиры</th><th>Медиана, ₽/м²</th><th>Q1</th><th>Q3</th><th>Наблюдения</th><th>Тип записи</th><th>Источник</th>
 </tr></thead><tbody id="tbody"><tr><td colspan="15">Загрузка…</td></tr></tbody></table></div>
 <p class="note" style="margin-top:14px">Текущие записи — квартальные агрегаты по городу. Поля района, типа дома, материала стен, площади и этажности будут пустыми, пока не загружены подтверждённые данные с такими разрезами. Медиана городского агрегата не является медианой конкретного района или сегмента. Число наблюдений не следует автоматически считать числом уникальных договоров.</p>
-</section><section class="panel" id="yvPanel"><h2>Yavanna — цены договоров по Ульяновской области</h2><p class="note">Кварталы доступны по области, годы и пул — по кадастровым районам. Кадастровые районы не равны административным. Первичный и вторичный рынок не разделены. С III квартала 2026 изменён алгоритм Росреестра; прямое сравнение с прежними кварталами некорректно.</p><div class="filters"><div class="field"><label>Территория</label><select id="yvArea"></select></div><div class="field"><label>Период</label><select id="yvPeriod"></select></div></div><div class="actions"><button id="yvCsv" class="secondary">Скачать CSV Yavanna</button></div><div id="yvStatus" class="status"></div><div class="tablewrap"><table><thead><tr><th>Территория</th><th>Период</th><th>Медиана ₽/м²</th><th>Q1</th><th>Q3</th><th>Медиана цены ₽</th><th>Медиана площади м²</th><th>Выборка</th><th>Алгоритм</th></tr></thead><tbody id="yvBody"></tbody></table></div><p class="note">Yavanna, DigitalPM; источник сведений — Росреестр. Версия v20261101.m11. <a href="https://doi.org/10.5281/zenodo.24043728" target="_blank" rel="noopener">Источник и методология</a>.</p></section></main></div>
+</section></main></div>
 <script>
 (()=>{
 const URL="https://qocpumoehhhmaxnguiaq.supabase.co";
