@@ -19,7 +19,7 @@ th,td{text-align:left;padding:11px;border-bottom:1px solid #edf0f4}th{background
 .tag{background:#eef2f7;border-radius:20px;padding:4px 8px;font-size:12px}
 @media(max-width:760px){.filters{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
 @media(max-width:450px){.filters{grid-template-columns:1fr}}
-</style></head>
+[hidden]{display:none!important}</style></head>
 <body><div class="wrap">
 <section id="login" class="panel login">
 <h1>Аналитика вторичного рынка</h1><div class="muted">Ульяновск · закрытый доступ</div>
@@ -30,13 +30,13 @@ th,td{text-align:left;padding:11px;border-bottom:1px solid #edf0f4}th{background
 <main id="app" hidden>
 <header style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
 <div><h1>Аналитика вторичного рынка жилья</h1><div class="muted">Ульяновск · сегментные фильтры</div></div><button class="secondary" id="logout">Выйти</button></header>
-<section class="panel" id="yvPanel"><h2>Yavanna — цены договоров по Ульяновской области</h2><p class="note">Кварталы доступны по области, годы и пул — по кадастровым районам. Кадастровые районы не равны административным. Первичный и вторичный рынок не разделены. С III квартала 2026 изменён алгоритм Росреестра; прямое сравнение с прежними кварталами некорректно.</p><div class="filters"><div class="field"><label>Район / территория (кадастровый)</label><select id="yvArea"><option>Загрузка районов…</option></select></div><div class="field"><label>Период</label><select id="yvPeriod"></select></div></div><div class="actions"><button id="yvCsv" class="secondary">Скачать CSV Yavanna</button></div><div id="yvStatus" class="status"></div><div class="tablewrap"><table><thead><tr><th>Территория</th><th>Период</th><th>Медиана ₽/м²</th><th>Q1</th><th>Q3</th><th>Медиана цены ₽</th><th>Медиана площади м²</th><th>Выборка</th><th>Алгоритм</th></tr></thead><tbody id="yvBody"></tbody></table></div><p class="note">Yavanna, DigitalPM; источник сведений — Росреестр. Версия v20261101.m11. <a href="https://doi.org/10.5281/zenodo.24043728" target="_blank" rel="noopener">Источник и методология</a>.</p></section><section class="grid">
+<section class="grid">
 <div class="panel"><div class="muted">Последняя доступная медиана</div><div class="metric" id="lastMedian">—</div><div class="muted" id="lastPeriod"></div></div>
 <div class="panel"><div class="muted">Наблюдения в последнем квартале</div><div class="metric" id="lastCount">—</div><div class="muted">Агрегированный показатель источника</div></div>
 <div class="panel"><div class="muted">Записей в таблице</div><div class="metric" id="rowCount">—</div><div class="muted">С учётом текущего набора данных</div></div>
 </section>
 <section class="panel">
-<h2>Фильтры аналитики</h2>
+<h2>Фильтры аналитики</h2><div class="field" style="margin-bottom:14px"><label>Источник и территория</label><select id="sourceMode"><option value="city">Ульяновск — городская статистика</option><option value="yv">Yavanna — область и кадастровые районы</option></select></div><div id="cityFilters">
 <div class="filters">
 <div class="field"><label>Период с</label><select id="from"></select></div>
 <div class="field"><label>Период по</label><select id="to"></select></div>
@@ -52,9 +52,9 @@ th,td{text-align:left;padding:11px;border-bottom:1px solid #edf0f4}th{background
 <div class="field"><label>Тип записи</label><select id="record"><option value="">Все типы</option><option value="grouped">Агрегированная</option><option value="individual">Индивидуальная</option></select></div>
 </div>
 <div class="actions"><button id="apply">Применить фильтры</button><button class="secondary" id="reset">Сбросить</button><button class="secondary" id="csv">Скачать CSV</button></div>
-<div id="dataStatus" class="status"></div>
+<div id="dataStatus" class="status"></div></div><div id="yvFilters" hidden><section id="yvPanel"><h2>Yavanna — цены договоров по Ульяновской области</h2><p class="note">Кварталы доступны по области, годы и пул — по кадастровым районам. Кадастровые районы не равны административным. Первичный и вторичный рынок не разделены. С III квартала 2026 изменён алгоритм Росреестра; прямое сравнение с прежними кварталами некорректно.</p><div class="filters"><div class="field"><label>Район / территория (кадастровый)</label><select id="yvArea"><option>Загрузка районов…</option></select></div><div class="field"><label>Период</label><select id="yvPeriod"></select></div></div><div class="actions"><button id="yvCsv" class="secondary">Скачать CSV Yavanna</button></div><div id="yvStatus" class="status"></div><div class="tablewrap"><table><thead><tr><th>Территория</th><th>Период</th><th>Медиана ₽/м²</th><th>Q1</th><th>Q3</th><th>Медиана цены ₽</th><th>Медиана площади м²</th><th>Выборка</th><th>Алгоритм</th></tr></thead><tbody id="yvBody"></tbody></table></div><p class="note">Yavanna, DigitalPM; источник сведений — Росреестр. Версия v20261101.m11. <a href="https://doi.org/10.5281/zenodo.24043728" target="_blank" rel="noopener">Источник и методология</a>.</p></section></div>
 </section>
-<section class="panel">
+<section class="panel" id="cityResults">
 <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h2>Результаты</h2><span class="tag" id="rowsLabel">0 записей</span></div>
 <div class="tablewrap"><table><thead><tr>
 <th>Период</th><th>Район</th><th>Тип дома</th><th>Материал стен</th><th>Площадь, м²</th><th>Этаж</th><th>Этажность</th><th>Комнат</th><th>Тип квартиры</th><th>Медиана, ₽/м²</th><th>Q1</th><th>Q3</th><th>Наблюдения</th><th>Тип записи</th><th>Источник</th>
@@ -110,7 +110,7 @@ const yvPeriodName=p=>p==="pool"?"III кв. 2025 – II кв. 2026":p.startsWith
 function yvPeriods(){const a=$("yvArea").value;const p=[...new Set(yvRows.filter(r=>r.cadastral_district===a).map(r=>r.period))].sort();$("yvPeriod").innerHTML='<option value="">Все периоды</option>'+p.map(x=>'<option value="'+esc(x)+'">'+esc(yvPeriodName(x))+'</option>').join("");yvRender()}
 function yvRender(){yvShown=yvRows.filter(r=>r.cadastral_district===$("yvArea").value&&(!$("yvPeriod").value||r.period===$("yvPeriod").value));$("yvBody").innerHTML=yvShown.map(r=>"<tr>"+[yvName(r),yvPeriodName(r.period),fmt(r.median),fmt(r.q1),fmt(r.q3),fmt(r.price_median),fmt(r.area_median),fmt(r.n),r.algo].map(v=>"<td>"+esc(v)+"</td>").join("")+"</tr>").join("")||'<tr><td colspan="9">Нет данных</td></tr>';say("yvStatus","Показано записей: "+yvShown.length,"ok")}
 async function yvLoad(){if(yvPending)return;yvPending=true;say("yvStatus","Загрузка…");try{const {data,error}=await sb.from("yavanna_cells").select("*").eq("region_code","73").eq("segment","apt").order("period");if(error)throw error;yvRows=data||[];$("yvArea").innerHTML='<option value="">Ульяновская область</option>'+[...new Set(yvRows.map(r=>r.cadastral_district).filter(Boolean))].sort().map(x=>'<option value="'+esc(x)+'">Кадастровый район '+esc(x)+'</option>').join("");yvPeriods()}catch(e){say("yvStatus","Ошибка: "+e.message,"error")}finally{yvPending=false}}
-$("yvArea").onchange=yvPeriods;$("yvPeriod").onchange=yvRender;
+$("sourceMode").onchange=()=>{const y=$("sourceMode").value==="yv";$("cityFilters").hidden=y;$("cityResults").hidden=y;$("yvFilters").hidden=!y;if(y&&!yvRows.length)yvLoad()};$("yvArea").onchange=yvPeriods;$("yvPeriod").onchange=yvRender;
 $("yvCsv").onclick=()=>{const cols=["region_code","cadastral_district","segment","period","algo","core_version","n","q1","median","q3","area_median","price_median","source_url"];const cell=v=>'"'+String(v??"").replaceAll('"','""')+'"';const csv=[cols.join(","),...yvShown.map(r=>cols.map(c=>cell(r[c])).join(","))].join("\r\n");const a=document.createElement("a"),u=window.URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));a.href=u;a.download="yavanna_filtered.csv";a.click();setTimeout(()=>window.URL.revokeObjectURL(u),1000)};
 sb.auth.onAuthStateChange((_e,s)=>{authView(!!s);if(s){setTimeout(()=>{if(!rows.length)load();if(!yvRows.length)yvLoad()},0)}else{rows=[];shown=[];yvRows=[];yvShown=[];$("yvBody").textContent=""}});
 sb.auth.getSession().then(({data})=>{authView(!!data.session);if(data.session){load();yvLoad()}});
